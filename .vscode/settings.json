@@ -44,6 +44,11 @@
         "system_error": "c",
         "xlocinfo": "c",
         "xlocmes": "c",
-        "xloctime": "c"
+        "xloctime": "c",
+        "context.h": "c",
+        "assert.h": "c",
+        "parse_arg.h": "c",
+        "stdint.h": "c",
+        "string.h": "c"
     }
 }

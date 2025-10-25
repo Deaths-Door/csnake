@@ -10,8 +10,7 @@
                 "${file}",
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe",
-                "config.c",
-                "board.c"
+                "core/context.c",
             ],
             "options": {
                 "cwd": "${fileDirname}"
