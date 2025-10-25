@@ -123,6 +123,4 @@ context context_new(
 
 void context_free(context ctx);
 
-context context_
-
 #endif // CSNAKE_LADDER_CONFIG_H

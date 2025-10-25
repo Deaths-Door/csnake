@@ -46,12 +46,11 @@ unsigned int input_uint(const char *const message)
     return a;
 };
 
-void input_str(const char *const message, char *buf)
+void input_str_only(char *buf, unsigned int size)
 {
-    printf(message);
 
     // ok so buf cant be null (else fgets fails)
-    if (fgets(buf, 1024, stdin))
+    if (fgets(buf, size, stdin))
     {
         // Removing the newline that is read from the ffgets
         buf[strcspn(buf, "\n")] = 0;
@@ -60,6 +59,11 @@ void input_str(const char *const message, char *buf)
     {
         printf("cant read idk why");
     }
+};
+void input_str(const char *const message, char *buf, unsigned int size)
+{
+    printf(message);
+    input_str_only(buf, size);
 };
 const bool is_players_valid(const int players)
 {
@@ -149,7 +153,8 @@ void trim_str(char *s)
 context get_configuration_from_user(int argc, char *argv[])
 {
     // this has to be a pointer
-    char *difficulty_str = malloc(1024 * sizeof(char));
+    const unsigned int DIFFICULTY_BUF_SIZE = 10;
+    char *difficulty_str = malloc(DIFFICULTY_BUF_SIZE * sizeof(char));
     unsigned int require_exact_roll = false;
     unsigned int allow_double_turn = true;
     int number_of_players = UINT8_MAX;
@@ -186,7 +191,7 @@ context get_configuration_from_user(int argc, char *argv[])
     difficulty_level difficulty = difficulty_valid(difficulty_str);
     while (difficulty == __DIFFICULTY_LAST)
     {
-        input_str("Enter the difficulty (easy,medium,hard):", difficulty_str);
+        input_str("Enter the difficulty (easy,medium,hard):", difficulty_str, DIFFICULTY_BUF_SIZE);
         trim_str(difficulty_str);
         difficulty = difficulty_valid(difficulty_str);
     };
@@ -194,3 +199,22 @@ context get_configuration_from_user(int argc, char *argv[])
     free(difficulty_str);
     return context_new(difficulty, (bool)require_exact_roll, (bool)allow_double_turn, (uint8_t)number_of_players, (uint8_t)board_size);
 };
+
+void request_player_names(context *ctx)
+{
+    for (size_t i = 0; i < ctx->number_of_players; i++)
+    {
+        const unsigned int BUF_SIZE = 10;
+        char *buf = malloc(BUF_SIZE * sizeof(char));
+
+        if (!buf)
+        {
+            perror("failed to alloc memory for player name");
+            exit(1);
+        }
+
+        printf("Enter name of player %u: ", (unsigned)i + 1);
+        input_str_only(buf, BUF_SIZE);
+        ctx->players[i].name = buf;
+    }
+}
