@@ -80,13 +80,13 @@ const bool is_players_valid(const int players)
 
 const bool is_board_size_valid(const int board_size)
 {
-
+    const uint8_t BOARD_MIN = 5;
     // UINT8_MAX is the value when argument is not passed via command line
 
-    if (board_size == 0 || board_size > UINT8_MAX)
+    if (board_size < BOARD_MIN || board_size > UINT8_MAX)
     {
         fprintf(stderr, "Invalid board size: %d\n", board_size, board_size);
-        fprintf(stderr, "   Must be between 1x1 and %ux%u\n", UINT8_MAX - 1, UINT8_MAX - 1);
+        fprintf(stderr, "   Must be between %dx%d and %ux%u\n", BOARD_MIN, BOARD_MIN, UINT8_MAX - 1, UINT8_MAX - 1);
         return false;
     };
 
