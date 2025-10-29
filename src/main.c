@@ -8,7 +8,9 @@
 #include "ui/input.c"
 
 int main(int argc, char *argv[])
-{
+{ // Write C code here
+    printf("%zu", sizeof(char));
+
     context ctx = get_configuration_from_user(argc, argv);
     request_player_names(&ctx);
 

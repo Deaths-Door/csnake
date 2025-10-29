@@ -74,8 +74,9 @@ board_display board_display_alloc(const context *const ctx)
     // - Each of the n cell rows contributes 3 content rows, for a total of 3n rows.
     // - There are n + 1 horizontal border rows (e.g., "+----------+...+").
     // - Total rows: 3n (cell content) + (n + 1) (borders) = 4n + 1.
-    // - Total size = (4n + 1)(sn+1) (row content) + 1 (null terminator)
-    const size_t BUF_SIZE = board_display_height(ctx) * board_display_width(ctx) + 1;
+    // - Total size = (4n + 1)(sn+1) (row content)
+    // we dont nee to add a +1 for null terminator, since the newline is basically the null terminator
+    const size_t BUF_SIZE = board_display_height(ctx) * board_display_width(ctx);
     char *const buf = malloc(BUF_SIZE * sizeof(char));
 
     if (buf == NULL)
@@ -144,8 +145,9 @@ board_display board_display_new(const context *const ctx)
         ptr = repeat_cell_pattern(ptr, ctx);
     }
 
-    repeat_horizontal_border_pattern(ptr, ctx);
+    ptr = repeat_horizontal_border_pattern(ptr, ctx);
 
+    *ptr = '\0';
     return display;
 }
 
