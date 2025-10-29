@@ -3,9 +3,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "libs/parse_arg.h"
-#include "core/context.h"
-#include "io.h"
+#include "../libs/parse_arg.h"
+#include "../core/context.h"
 
 unsigned int input_uint(const char *const message)
 {
@@ -150,11 +149,20 @@ void trim_str(char *s)
     while (*ptr++ = *s++)
         ;
 }
+
+;
 context get_configuration_from_user(int argc, char *argv[])
 {
     // this has to be a pointer
     const unsigned int DIFFICULTY_BUF_SIZE = 10;
     char *difficulty_str = malloc(DIFFICULTY_BUF_SIZE * sizeof(char));
+
+    if (difficulty_str == NULL)
+    {
+        perror("failed to alloc memory for difficulty");
+        exit(1);
+    };
+
     unsigned int require_exact_roll = false;
     unsigned int allow_double_turn = true;
     int number_of_players = UINT8_MAX;

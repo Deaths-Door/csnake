@@ -49,7 +49,7 @@
         "assert.h": "c",
         "parse_arg.h": "c",
         "stdint.h": "c",
-        "string.h": "c"
+        "display.h": "c"
     },
     "C_Cpp.errorSquiggles": "enabled"
 }

@@ -7,8 +7,8 @@
  */
 #pragma once
 
-#ifndef CSNAKE_LADDER_CONFIG_H
-#define CSNAKE_LADDER_CONFIG_H
+#ifndef CSNAKE_CONTEXT_H
+#define CSNAKE_CONTEXT_H
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -56,28 +56,11 @@ typedef struct board_cell
 
 /**
  * @typedef player
- * @brief Representing position on the board
- */
-typedef struct position
-{
-    /**
-     * @brief The position of the player on the game grid (X-coordinate).
-     */
-    const uint8_t position_x;
-
-    /**
-     * @brief The position of the player on the game grid (Y-coordinate).
-     */
-    const uint8_t position_y;
-} position;
-
-/**
- * @typedef player
  * @brief Structure representing a player in the Snake and Ladder game.
  */
 typedef struct player
 {
-    position position;
+    uint8_t position;
     char *name;
 } player;
 
@@ -123,4 +106,6 @@ context context_new(
 
 void context_free(context ctx);
 
-#endif // CSNAKE_LADDER_CONFIG_H
+void context_generate_board(context *ctx);
+
+#endif // CSNAKE_CONTEXT_H

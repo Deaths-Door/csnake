@@ -11,6 +11,7 @@
                 "-o",
                 "${fileDirname}\\${fileBasenameNoExtension}.exe",
                 "core/context.c",
+                "ui/display.c",
             ],
             "options": {
                 "cwd": "${fileDirname}"

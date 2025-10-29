@@ -42,10 +42,13 @@ context context_new(
     };
 
     return context;
-}
+};
 
 void context_free(context ctx)
 {
     free(ctx.board);
     free(ctx.players);
-}
+};
+
+void context_generate_board(context *ctx) {
+};
