@@ -106,28 +106,26 @@ void repeat_cell_pattern(char **ptr, const context *const ctx)
     repeat_pattern_line(ptr, ctx->board_size, CELL_PATTERN, PATTERN_DISPLAY_LEN, '|');
 };
 
-char *repeat_cell_pattern_with_number(char *ptr, const context *const ctx, size_t *start)
+char *repeat_cell_pattern_with_number(char **ptr, const context *const ctx, size_t *start, size_t offset)
 {
     // same as repeat_pattern_line but adds a new line
 
     // Append the border token
     for (size_t j = 0; j < ctx->board_size; j++)
     {
-        memcpy(ptr, CELL_PATTERN, PATTERN_DISPLAY_LEN);
+        memcpy(*ptr, CELL_PATTERN, PATTERN_DISPLAY_LEN);
 
         // change
         char number_buf[10];
         int len = sprintf(number_buf, "%d", *start);
-        memcpy((ptr + PATTERN_DISPLAY_LEN / 2), number_buf, len);
-        *start -= 1;
-
+        memcpy((*ptr + PATTERN_DISPLAY_LEN / 2), number_buf, len);
+        *start += offset;
         // --
 
-        ptr += PATTERN_DISPLAY_LEN;
+        *ptr += PATTERN_DISPLAY_LEN;
     }
-    ptr[-1] = '|';
-    *(ptr++) = '\n';
-    return ptr;
+    *(*ptr - 1) = '|';
+    *((*ptr)++) = '\n';
 };
 
 void repeat_horizontal_border_pattern(char **ptr, const context *const ctx)
@@ -141,13 +139,15 @@ board_display board_display_new(const context *const ctx)
 
     char *ptr = display.buf;
     size_t cell_number = (size_t)ctx->board_size * (size_t)ctx->board_size;
-
+    int offset = -1;
     for (size_t i = 0; i < ctx->board_size; i++)
     {
         repeat_horizontal_border_pattern(&ptr, ctx);
-
         repeat_cell_pattern(&ptr, ctx);
-        ptr = repeat_cell_pattern_with_number(ptr, ctx, &cell_number);
+
+        repeat_cell_pattern_with_number(&ptr, ctx, &cell_number, offset);
+        cell_number -= (size_t)ctx->board_size + offset;
+        offset = -offset;
         repeat_cell_pattern(&ptr, ctx);
     }
 
