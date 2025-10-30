@@ -89,33 +89,40 @@ board_display board_display_alloc(const context *const ctx)
     return display;
 }
 
-char *repeat_pattern_line(char *ptr, const size_t times, const char *const pattern, const size_t len, const char replacement)
+char *repeat_pattern_line(char **ptr, const size_t times, const char *const pattern, const size_t len, const char replacement)
 {
     // Append the border token
     for (size_t j = 0; j < times; j++)
     {
-        memcpy(ptr, pattern, len);
-        ptr += len;
+        memcpy(*ptr, pattern, len);
+        *ptr += len;
     }
-    *(ptr - 1) = replacement;
-    *(ptr++) = '\n';
-    return ptr;
+    *(*ptr - 1) = replacement;
+    *((*ptr)++) = '\n';
 };
 
-char *repeat_cell_pattern(char *ptr, const context *const ctx)
+void repeat_cell_pattern(char **ptr, const context *const ctx)
 {
-    return repeat_pattern_line(ptr, ctx->board_size, CELL_PATTERN, PATTERN_DISPLAY_LEN, '|');
+    repeat_pattern_line(ptr, ctx->board_size, CELL_PATTERN, PATTERN_DISPLAY_LEN, '|');
 };
 
 char *repeat_cell_pattern_with_number(char *ptr, const context *const ctx, size_t *start)
 {
-    // same as repeat_pattern_line but uses sprinft instead for numbers
+    // same as repeat_pattern_line but adds a new line
 
     // Append the border token
     for (size_t j = 0; j < ctx->board_size; j++)
     {
-        sprintf(ptr, "|%.*d", PATTERN_DISPLAY_LEN, *start);
-        *start += 1;
+        memcpy(ptr, CELL_PATTERN, PATTERN_DISPLAY_LEN);
+
+        // change
+        char number_buf[10];
+        int len = sprintf(number_buf, "%d", *start);
+        memcpy((ptr + PATTERN_DISPLAY_LEN / 2), number_buf, len);
+        *start -= 1;
+
+        // --
+
         ptr += PATTERN_DISPLAY_LEN;
     }
     ptr[-1] = '|';
@@ -123,9 +130,9 @@ char *repeat_cell_pattern_with_number(char *ptr, const context *const ctx, size_
     return ptr;
 };
 
-char *repeat_horizontal_border_pattern(char *ptr, const context *const ctx)
+void repeat_horizontal_border_pattern(char **ptr, const context *const ctx)
 {
-    return repeat_pattern_line(ptr, ctx->board_size, HORIZONTAL_BORDER, PATTERN_DISPLAY_LEN, '+');
+    repeat_pattern_line(ptr, ctx->board_size, HORIZONTAL_BORDER, PATTERN_DISPLAY_LEN, '+');
 }
 
 board_display board_display_new(const context *const ctx)
@@ -133,19 +140,18 @@ board_display board_display_new(const context *const ctx)
     board_display display = board_display_alloc(ctx);
 
     char *ptr = display.buf;
-    size_t cell_number = 0;
+    size_t cell_number = (size_t)ctx->board_size * (size_t)ctx->board_size;
 
     for (size_t i = 0; i < ctx->board_size; i++)
     {
-        ptr = repeat_horizontal_border_pattern(ptr, ctx);
+        repeat_horizontal_border_pattern(&ptr, ctx);
 
-        ptr = repeat_cell_pattern(ptr, ctx);
+        repeat_cell_pattern(&ptr, ctx);
         ptr = repeat_cell_pattern_with_number(ptr, ctx, &cell_number);
-
-        ptr = repeat_cell_pattern(ptr, ctx);
+        repeat_cell_pattern(&ptr, ctx);
     }
 
-    ptr = repeat_horizontal_border_pattern(ptr, ctx);
+    repeat_horizontal_border_pattern(&ptr, ctx);
 
     *ptr = '\0';
     return display;
