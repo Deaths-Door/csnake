@@ -12,6 +12,10 @@
 
 #include <stdbool.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <assert.h>
+#include <stdlib.h>
+#include <time.h>
 /**
  * @brief Game difficulty levels
  */
@@ -31,14 +35,17 @@ typedef enum role
 {
     /// @brief No Role
     none = 0,
-    /// @brief Point represents a ladder.
-    is_ladder = 1,
+
     /// @brief Point represents the start of the ladder.
-    is_ladder_start = 2,
-    /// @brief Point represents a snake.
-    is_snake = 3,
+    is_ladder_start = 1,
+    is_ladder_end = 2,
     /// @brief Represents the head of the snake
-    is_snake_head = 4,
+    is_snake_head = 3,
+
+    /** /// @brief Point represents a ladder.
+    // is_ladder = 1,
+ /// @brief Point represents a snake.
+    is_snake = 2,*/
 
 } role;
 
@@ -60,7 +67,7 @@ typedef struct board_cell
  */
 typedef struct player
 {
-    uint8_t position;
+    uint16_t position;
     char *name;
 } player;
 
@@ -85,7 +92,7 @@ typedef struct context
      */
     const uint8_t board_size;
 
-    board_cell *const board;
+    role *const board;
     player *const players;
 } context;
 
@@ -105,7 +112,5 @@ context context_new(
     uint8_t board_size);
 
 void context_free(context ctx);
-
-void context_generate_board(context *ctx);
 
 #endif // CSNAKE_CONTEXT_H

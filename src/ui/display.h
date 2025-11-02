@@ -3,7 +3,6 @@
 #ifndef CSNAKE_DISPLAY_H
 #define CSNAKE_DISPLAY_H
 
-
 typedef struct board_display
 {
     char *const buf;

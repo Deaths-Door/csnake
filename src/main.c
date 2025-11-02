@@ -8,23 +8,22 @@
 #include "ui/input.c"
 
 int main(int argc, char *argv[])
-{ // Write C code here
-    printf("%zu", sizeof(char));
-
+{
     context ctx = get_configuration_from_user(argc, argv);
     request_player_names(&ctx);
 
+    for (size_t i = 0; i < ctx.board_size; i++)
+    {
+        for (size_t j = 0; j < ctx.board_size; j++)
+        {
+            printf("%d ", ctx.board[i * ctx.board_size + j]); // space for readability
+        }
+        printf("\n"); // newline after each row
+    }
+
     unsigned int round = 0;
-
-    // Set up some snakes and ladders based on your example
-    ctx.board[6].role = is_ladder_start;  // Position 7
-    ctx.board[18].role = is_ladder_start; // Position 9
-    ctx.board[45].role = is_ladder_start; // Position 11
-    ctx.board[56].role = is_ladder_start; // Position 13
-    ctx.board[78].role = is_ladder_start; // Position 16
-    ctx.board[99].role = is_ladder_start; // Position 19
-
     board_display display = board_display_new(&ctx);
+
     while (true)
     {
         printf("Round %u\n", round);
